@@ -1,98 +1,152 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function ProfileScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      <Text style={styles.header}>Profile</Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.card}>
+        <View style={styles.avatarFrame}>
+          <Image
+            source={require('../../assets/images/profile.jpg')}
+            style={styles.avatar}
+          />
+        </View>
+
+        <Text style={styles.name}>Ozaa</Text>
+        <Text style={styles.subtext}>Student • Class X RPL 5</Text>
+
+        <View style={styles.infoBox}>
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>Name</Text>
+            <Text style={styles.value}>Moza Aurelia</Text>
+          </View>
+
+          <View style={styles.line} />
+
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>Age</Text>
+            <Text style={styles.value}>17 Years Old</Text>
+          </View>
+
+           <View style={styles.infoRow}>
+            <Text style={styles.label}>Hobbies</Text>
+            <Text style={styles.value}>Reading novel</Text>
+          </View>
+
+          <View style={styles.line} />
+
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>Major</Text>
+            <Text style={styles.value}>Software Engineering (RPL)</Text>
+          </View>
+        </View>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#A9EEDB', // 🌿 biru tosca lembut
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    padding: 25,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  header: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#004D40', // tosca gelap untuk kontras
+    marginBottom: 20,
+    letterSpacing: 1,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  card: {
+    backgroundColor: '#E0F7F4', // putih kebiruan lembut
+    borderRadius: 25,
+    alignItems: 'center',
+    paddingVertical: 30,
+    paddingHorizontal: 20,
+    width: '100%',
+    shadowColor: '#00695C',
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  avatarFrame: {
+    width: 140,
+    height: 140,
+    backgroundColor: '#20C997', // tosca segar
+    borderRadius: 20,
+    padding: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#20C997',
+    shadowOpacity: 0.4,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    marginBottom: 15,
+  },
+  avatar: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 15,
+  },
+  name: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#004D40',
+    textAlign: 'center',
+  },
+  subtext: {
+    fontSize: 15,
+    color: '#00796B',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  infoBox: {
+    backgroundColor: '#CFF9F2',
+    borderRadius: 15,
+    paddingVertical: 15,
+    paddingHorizontal: 18,
+    width: '100%',
+    marginTop: 5,
+  },
+  infoRow: {
+    marginVertical: 6,
+  },
+  label: {
+    fontSize: 15,
+    color: '#00897B',
+    fontWeight: '600',
+  },
+  value: {
+    fontSize: 16,
+    color: '#004D40',
+    fontWeight: '500',
+    marginTop: 2,
+  },
+  line: {
+    height: 1,
+    backgroundColor: '#B2DFDB',
+    marginVertical: 6,
+  },
+  button: {
+    backgroundColor: '#20C997',
+    paddingVertical: 10,
+    paddingHorizontal: 30,
+    borderRadius: 20,
+    marginTop: 20,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: '600',
+    fontSize: 16,
+  },
+  footer: {
+    marginTop: 25,
+    fontSize: 14,
+    color: '#004D40',
+    fontStyle: 'italic',
   },
 });
